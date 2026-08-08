@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ TaskFlow - Gerenciador de Tarefas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                <div class="logo">
+                    <span class="logo-icon">✨</span>
+                    <h1>TaskFlow</h1>
+                </div>
+                <div class="status-indicator" id="status">
+                    <span class="status-dot"></span>
+                    <span>Conectado</span>
+                </div>
+            </div>
+            <p class="subtitle">Organize suas tarefas de forma simples e elegante</p>
+        </header>
+
+        <!-- Estatísticas -->
+        <div class="stats-grid">
+            <div class="stat-card stat-total">
+                <div class="stat-icon">📋</div>
+                <div class="stat-info">
+                    <span class="stat-value" id="count-todas">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+            </div>
+            <div class="stat-card stat-pendente">
+                <div class="stat-icon">⏳</div>
+                <div class="stat-info">
+                    <span class="stat-value" id="count-pendentes">0</span>
+                    <span class="stat-label">Pendentes</span>
+                </div>
+            </div>
+            <div class="stat-card stat-concluida">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <span class="stat-value" id="count-concluidas">0</span>
+                    <span class="stat-label">Concluídas</span>
+                </div>
+            </div>
+            <div class="stat-card stat-progresso">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <span class="stat-value" id="progress-text">0%</span>
+                    <span class="stat-label">Progresso</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="form-card">
+            <h2>➕ Adicionar Nova Tarefa</h2>
+            <form id="form-tarefa">
+                <input type="text" id="titulo" placeholder="O que precisa ser feito?" required>
+                <textarea id="descricao" placeholder="Detalhes (opcional)..." rows="2"></textarea>
+                <button type="submit" class="btn-primary">
+                    <span>Adicionar Tarefa</span>
+                    <span>➕</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Filtros e Busca -->
+        <div class="toolbar">
+            <div class="filters">
+                <button class="filter-btn active" data-filter="todas">
+                    📋 Todas
+                </button>
+                <button class="filter-btn" data-filter="pendentes">
+                    ⏳ Pendentes
+                </button>
+                <button class="filter-btn" data-filter="concluidas">
+                    ✅ Concluídas
+                </button>
+            </div>
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="search" placeholder="Buscar...">
+            </div>
+        </div>
+
+        <!-- Lista de Tarefas -->
+        <div class="tarefas-section">
+            <div class="section-header">
+                <h2 id="section-title">Todas as Tarefas</h2>
+                <span class="task-count" id="task-count">0 tarefas</span>
+            </div>
+            
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Carregando tarefas...</p>
+            </div>
+            
+            <ul id="lista-tarefas" class="tarefas-list"></ul>
+            
+            <div id="vazio" class="empty-state" style="display:none;">
+                <div class="empty-icon">📝</div>
+                <h3>Nenhuma tarefa encontrada</h3>
+                <p>Adicione sua primeira tarefa acima!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notifications -->
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
